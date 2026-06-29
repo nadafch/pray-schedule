@@ -20,7 +20,51 @@
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #f9f7ff 0%, #fef7f7 50%, #f2eeff 100%);
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Animated background elements */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(156, 114, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(240, 98, 98, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(180, 154, 255, 0.05) 0%, transparent 50%);
+  animation: gradient 15s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradient {
+  0%, 100% { 
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+  }
+  50% { 
+    background-size: 200% 200%;
+    background-position: 100% 100%;
+  }
+}
+
+/* Glass morphism utility classes */
+.glass {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-strong {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
